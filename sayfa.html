@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Bu dosya sayfa.html, style.css, core.mjs ve app.mjs dosyalarından "node yap.mjs" ile üretilir. Değişikliği o dosyalarda yap. -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hicri Takvim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>/*STIL*/</style>
+</head>
+<body>
+  <header>
+    <h1>🌙 Hicri Takvim</h1>
+    <p>Miladi tarihi hicriye, hicriyi miladiye çevireyim. Hicri yılın aylarını, haram ayları ve Ramazan'ın yıllar içinde mevsimden mevsime nasıl kaydığını göstereyim.</p>
+  </header>
+
+  <main>
+    <section class="sol">
+      <div class="kart ozet" id="bugun"></div>
+
+      <div class="kart" id="cevirKart">
+        <h2>Miladiden hicriye</h2>
+        <label>Miladi tarih <input type="date" id="miladi"></label>
+        <div class="sonuc" id="miladiSonuc"></div>
+      </div>
+
+      <div class="kart">
+        <h2>Hicriden miladiye</h2>
+        <div class="uclu">
+          <label>Gün <input id="hGun" inputmode="numeric"></label>
+          <label>Ay <select id="hAy"></select></label>
+          <label>Yıl <input id="hYil" inputmode="numeric"></label>
+        </div>
+        <div class="sonuc" id="hicriSonuc"></div>
+      </div>
+
+      <div class="kart" id="yasKart">
+        <h2>Hicri yaşım</h2>
+        <label>Doğum tarihim <input type="date" id="dogum"></label>
+        <div class="sonuc" id="yasSonuc"></div>
+      </div>
+    </section>
+
+    <section class="sag">
+      <div class="kart" id="yilKart">
+        <div class="baslik">
+          <h2>Hicri <span id="yilAd"></span> yılı</h2>
+          <div class="ok">
+            <button type="button" class="ikinci" id="yilGeri" aria-label="Önceki yıl">◀</button>
+            <button type="button" class="ikinci" id="yilBugun">Bu yıl</button>
+            <button type="button" class="ikinci" id="yilIleri" aria-label="Sonraki yıl">▶</button>
+          </div>
+        </div>
+        <div class="tablo-kap"><table class="aylar" id="aylar"></table></div>
+        <p class="not" id="yilNot"></p>
+      </div>
+
+      <div class="kart" id="ramazanKart">
+        <div class="baslik">
+          <h2>Ramazan'ın yolculuğu</h2>
+          <label class="sehir">Şehir
+            <select id="sehir">
+              <option value="41.01">İstanbul</option>
+              <option value="39.93">Ankara</option>
+              <option value="38.42">İzmir</option>
+              <option value="37.91">Diyarbakır</option>
+              <option value="52.52">Berlin</option>
+              <option value="51.51">Londra</option>
+              <option value="59.33">Stockholm</option>
+              <option value="21.42">Mekke</option>
+              <option value="-6.2">Cakarta</option>
+              <option value="-33.87">Sidney</option>
+              <option value="ozel">Kendi enlemim…</option>
+            </select>
+          </label>
+          <label class="sehir" id="enlemKutu" hidden>Enlem <input id="enlem" inputmode="decimal" value="41"></label>
+        </div>
+        <p class="not">Hicri yıl miladiden yaklaşık 11 gün kısa. Bu yüzden Ramazan her yıl 11 gün öne geliyor ve 33 yılda bütün mevsimleri dolaşıyor. Çubuklar Ramazan boyunca ortalama gündüz süresi (güneşin doğuşundan batışına).</p>
+        <div class="grafik-kap"><svg id="grafik" viewBox="0 0 640 260" role="img" aria-label="Önümüzdeki 33 Ramazan'ın gündüz süreleri"></svg></div>
+        <div class="lejant"><span><i class="kis"></i>kış</span><span><i class="ilk"></i>ilkbahar</span><span><i class="yaz"></i>yaz</span><span><i class="son"></i>sonbahar</span><span class="yarim">kuzey yarıküre mevsimleri</span></div>
+        <div id="ramazanOzet"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">/*BETIK*/</script>
+</body>
+</html>
